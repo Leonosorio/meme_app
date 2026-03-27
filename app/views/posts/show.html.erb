@@ -1,0 +1,27 @@
+<div class="container mt-4">
+  <div class="card">
+
+    <% if @post.imagen.attached? %>
+      <%= image_tag @post.imagen, class: "card-img-top" %>
+    <% end %>
+
+    <div class="card-body">
+      <h2 class="card-title"><%= @post.titulo %></h2>
+
+      <p class="card-text">
+        <%= @post.descripcion %>
+      </p>
+
+      <hr>
+
+      <%= link_to "Editar", edit_post_path(@post), class: "btn btn-warning" %>
+      <%= link_to "Eliminar", @post, method: :delete, data: { confirm: "¿Seguro?" }, class: "btn btn-danger" %>
+      <%= link_to "Volver", posts_path, class: "btn btn-secondary" %>
+    </div>
+
+    <p class="text-muted">
+  Publicado: <%= @post.created_at.strftime("%d/%m/%Y") %>
+</p>
+
+  </div>
+</div>

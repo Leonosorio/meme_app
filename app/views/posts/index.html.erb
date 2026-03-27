@@ -1,0 +1,80 @@
+<h1 class="text-center mb-4">🔥 MemeApp</h1>
+
+<div class="container">
+  <div class="row justify-content-center">
+
+    <% @posts.each do |post| %>
+      <div class="col-md-6">
+        <div class="card mb-4 shadow">
+
+          <!-- Imagen -->
+          <% if post.imagen.attached? %>
+            <%= image_tag post.imagen, class: "card-img-top" %>
+          <% end %>
+
+          <div class="card-body">
+
+            <!-- Título -->
+            <h5 class="card-title"><%= post.titulo %></h5>
+
+            <!-- Descripción -->
+            <p class="card-text"><%= post.descripcion %></p>
+
+            <!-- Usuario -->
+            <p class="text-muted">
+              👤 <%= post.user&.email %>
+            </p>
+
+            <!-- Botones -->
+            <div class="d-flex justify-content-between">
+              <%= link_to "Ver", post_path(post), class: "btn btn-primary btn-sm" %>
+              <%= link_to "Editar", edit_post_path(post), class: "btn btn-warning btn-sm" %>
+              <%= link_to "Eliminar", post_path(post),
+                    method: :delete,
+                    data: { confirm: "¿Seguro?" },
+                    class: "btn btn-danger btn-sm" %>
+            </div>
+<div>
+  <% like = current_user&.likes&.find_by(post: post) %>
+
+  <% if like %>
+    <%= button_to "💔 Quitar Like",
+        post_like_path(post, like),
+        method: :delete,
+        class: "btn btn-outline-danger btn-sm" %>
+  <% else %>
+    <%= button_to "❤️ Like",
+        post_likes_path(post),
+        method: :post,
+        class: "btn btn-outline-primary btn-sm" %>
+  <% end %>
+
+  <p><%= post.likes.count %> likes</p>
+</div>
+<hr>
+
+<h6>💬 Comentarios</h6>
+
+<% post.comments.each do |comment| %>
+  <p>
+    <strong><%= comment.user.email %>:</strong>
+    <%= comment.contenido %>
+  </p>
+<% end %>
+
+<% if user_signed_in? %>
+  <%= form_with(model: [post, Comment.new], local: true) do |form| %>
+    <div class="mb-2">
+      <%= form.text_field :contenido, placeholder: "Escribe un comentario...", class: "form-control" %>
+    </div>
+    <%= form.submit "Comentar", class: "btn btn-primary btn-sm" %>
+  <% end %>
+<% end %>
+
+          </div>
+        </div>
+      </div>
+    <% end %>
+
+  </div>
+</div>
